@@ -53,7 +53,7 @@ class Importer
 
             $output('Replacing the database…');
             DB::connection($connection)->getSchemaBuilder()->dropAllTables();
-            DbImporterFactory::createFromConnection($connection)->importToDatabase($directory.'/'.Archive::DUMP, $connection);
+            DbImporterFactory::importerForConnection($connection)->importFromFile($directory.'/'.Archive::DUMP);
             DB::purge($connection);
 
             return $manifest;

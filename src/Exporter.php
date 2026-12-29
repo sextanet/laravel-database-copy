@@ -80,7 +80,7 @@ class Exporter
         try {
             $output('Importing into the anonymization database…');
             $schema->dropAllTables();
-            DbImporterFactory::createFromConnection($anonymization)->importToDatabase($dump, $anonymization);
+            DbImporterFactory::importerForConnection($anonymization)->importFromFile($dump);
             File::delete($dump);
             DB::purge($anonymization);
 

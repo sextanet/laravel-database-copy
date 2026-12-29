@@ -22,7 +22,7 @@
         "illuminate/contracts": "^13.0",
         "spatie/laravel-backup": "^10.3",
         "spatie/laravel-package-tools": "^1.16",
-        "wnx/laravel-backup-restore": "^1.9"
+        "wnx/laravel-backup-restore": "^2.1.1"
     },
     "require-dev": {
         "laravel/pint": "^1.14",

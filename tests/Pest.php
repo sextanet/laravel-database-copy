@@ -53,7 +53,7 @@ function openCopy(string $path): array
     $manifest = app(Archive::class)->extract("{$directory}/copy.zip", $directory);
 
     config()->set('database.connections.copy', array_merge(config('database.connections.testing'), ['database' => "{$directory}/copy.sqlite"]));
-    DbImporterFactory::createFromConnection('copy')->importToDatabase("{$directory}/".Archive::DUMP, 'copy');
+    DbImporterFactory::importerForConnection('copy')->importFromFile("{$directory}/".Archive::DUMP);
 
     return $manifest;
 }
